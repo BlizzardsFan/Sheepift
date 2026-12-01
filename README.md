@@ -89,6 +89,10 @@ Nothing else asks which level it is: a shared system that should differ reads a 
 GLSL source, comments included, must be plain ASCII. Code adapted
 from MIT projects is listed with the full licence text in `THIRD-PARTY-NOTICES.md`.
 
+## Credits
+
+- BlizzardsFan
+
 ## License
 
 - Code: MIT, see `LICENSE`. Copyright (c) 2026 BlizzardsFan.
