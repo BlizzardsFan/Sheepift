@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SHEEPIFT</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+      /* paper.color (src/config/tune.ts): what shows before the first frame is drawn */
+      html {
+        background: #efe9db;
+      }
+      #game {
+        display: block;
+      }
+      /* "loading..." under the middle of a title page opened cold, from the first paint on (the game
+         takes it over and fades it once its pictures are in). The letters of its two lines only, in
+         the game's hand, carried in the page so they are there at once and never change face. */
+      @font-face {
+        font-family: "Sheepift Wait";
+        src: url(data:font/woff2;base64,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) format("woff2");
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Sheepift Wait CJK";
+        src: url(data:font/woff2;base64,d09GMgABAAAAAAUEAA0AAAAAB6gAAASyAADeNQAAAAAAAAAAAAAAAAAAAAAAAAAAGhYcMgZgAEQRCAqJGIdAATYCJAMKCwoABCAFgQgHIBvfBVGUzdEExEdCOebUToQwvCAWLKLOxn/x8Pz+qHPf+0NUIRELKYGqQohTwzbVnVAW/ENsaneJA3EI0brSmVLza24mQjZPJi/A1IyUF9eJy+mPScOe1/kjv8gYs4AW0FsXBRxR3IM0FuiYYGEcOKTe3Os5eYvsV20pUA9IAlnEqrVGjKk49eDmZd3nbp65pPv8iasXDLgEnGAvn7h9tQSDIn+K9wUdpJfpCLbrZ+KoicghqQCq2rXsOLL5cKzZNfzuSb5ePqeojg4ExLf0CbpVIiGjXRbCFMa+qVYtsWt439K7J2U5Fp34cOTk9acC3EgJ0pM9CKqdjHfAr0nyvciy9C1mqquZ7vaSmoqjWMVuBQ27p5aHcQTxYEdsOCH73GF/iFCI21yH1tbQJlIiWRVvgqF1LCkxEuMRNmxgBE/5oHwPAxQ/ISXNrRCRFCGIvOLEfVjFEQRiiMjyJbe1slUsMUKvM0CkQ/y4iA++wupGE6e5s+51Q7+KMfSvIyWJAZsTVJJJ38MISEEpF19myVCG61hyT+aBVFVLoLeQOFj2+XCE251ymleFXh/D2yjiC2dvwhFedsNsrPrZ2wovy6H05F75NsanOSSz/U0wfNVGjEBH8R4GiPRphUCkimFoHdNqAdG2+9qea3taCtbTCgI7YoWn1GJ1wCpjjfYQIbDeoxSIhPuq72aRgnanyD6YreJr8a2QUBCSgFDQNqqS0gYg0gp3mziOzrW9WmE23AMETkQtUVwuMUBMQUAYSxwM/fMf/6I7EI1tp8GO5ZQzGhz883hqpzlBs2KScUSS6W7FKlo1nLNOcF5yNH5unmABp+L7ms3Ofwtc1exGqqY26V1TgczO0bL99XV1r2yLU3q2BVRSsmdwYnCZZYixZGOd3d0Y2OWqS69m+lOJgxvPQTDEEAD7Zk0eqcu/Y76Xcz3NmvGR4YG9JxeghmX8H3cjb7b2885b2rGGpAGvlsE/hw9lm21p3aZkNPhaAsjam1q5b+U6JmD7pd4z2eYcP/z2NEe3R/pJd3tW0nWDoS4QCn7rkiuWpBdt/6rESBvrPnMsSODHowd58ePYkuZzL0cBrv+JQR44IEOvKfzdXBG0jf/7MVs/tVrrqnAc+yylT+DyrrX20FgyvaeIM8eYUhefGu30fDU0pXtxey3Paeqpxku0ndtAJ+e7T0yzf1Zb5WVW2y20s8OXp5osmbpyE2+4TyJDv4URWqk1DEOBm4n28DTdnx3sDS8qTCt1NeddU6WX6eO6L7W/GuBMm126MnXwOq1mXIFofTWgw5w2mcZuh0TbP9Ofn9nbtmF25TzxRQO9rDyxR7cfxNpj9ww99bz2TarU7Px7WkalNePmIGuX32ZZ4XTT5rSGac6kd5c5vurgt77m1J+i/crQeRSoSW+2sr/l2c19DrrHpP773PZ9aZOrNmZffM1ZDwICvpTk/HrvzWNNK76ZyLwMHz3CWvjK7V/zt7Pki6E8C9VSYSsvlSi2JwB35wjoirzsvJcGzE2uyDW2TE/2qMSMLIoasNc4ikmj3tmCcitl+zH7nXfGGdddcNZt3Q474YL98nrbbLfPGefccdkJN0vwYXQ4zyBXGkwAAAAA) format("woff2");
+        font-display: block;
+        unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+      }
+      #title-loading {
+        position: fixed;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: "Sheepift Wait", "Sheepift Wait CJK", "Hannotate SC", "HanziPen SC", "Kaiti SC", "KaiTi", "STKaiti", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+        line-height: 1.2;
+        color: #3a2a33;
+        opacity: 0.75;
+        pointer-events: none;
+        z-index: 5;
+        transition: opacity 0.2s ease;
+        animation: title-loading-in 0.3s ease;
+      }
+      #title-loading .bar {
+        position: relative;
+        margin: 0.2em auto 0;
+        border-radius: 999px;
+        background: #e4d6bd;
+        box-shadow: inset 0 0 0 1px rgba(58, 42, 51, 0.5);
+        overflow: hidden;
+      }
+      #title-loading .bar i {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: #c9486a;
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        will-change: transform;
+      }
+      @keyframes title-loading-in {
+        from {
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      // The last frame of the page before, kept over a page change (src/render/hold.ts): put over
+      // everything before anything else loads, so the page never shows empty in between.
+      (function () {
+        var KEY = 'held-frame';
+        var held = null;
+        try {
+          held = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+          sessionStorage.removeItem(KEY);
+        } catch (e) {
+          held = null;
+        }
+        if (!held || typeof held.url !== 'string' || !(Date.now() < held.until)) return;
+        if (held.vw !== window.innerWidth || held.vh !== window.innerHeight) return;
+        var img = document.createElement('img');
+        img.id = 'held-frame';
+        img.alt = '';
+        img.decoding = 'sync';
+        img.style.cssText =
+          'position:fixed;margin:0;padding:0;border:0;pointer-events:none;z-index:2147483647;' +
+          'left:' + held.left + 'px;top:' + held.top + 'px;width:' + held.width + 'px;height:' + held.height + 'px';
+        img.src = held.url;
+        document.body.appendChild(img);
+        // (if the game never draws, do not leave the old picture up)
+        setTimeout(function () {
+          if (img.parentNode) img.parentNode.removeChild(img);
+        }, 10000);
+        // The paper turning to this page's colour, begun as the last page went (src/flow/paper-fade.ts):
+        // a layer over the old picture, faded in by the browser itself from as far on as it has got.
+        var fade = null;
+        try {
+          fade = JSON.parse(sessionStorage.getItem('paper-fade') || 'null');
+          sessionStorage.removeItem('paper-fade');
+        } catch (e) {
+          fade = null;
+        }
+        if (fade && typeof fade.by === 'string' && Date.now() - fade.at < 15000) {
+          var f = document.createElement('div');
+          f.id = 'paper-fade';
+          f.dataset.fade = JSON.stringify(fade);
+          var u = fade.ms > 0 ? Math.min(1, Math.max(0, (Date.now() - fade.at) / fade.ms)) : 1;
+          f.style.cssText =
+            'position:fixed;inset:0;margin:0;pointer-events:none;z-index:2147483647;mix-blend-mode:multiply;will-change:opacity;' +
+            'background:' + fade.by + ';opacity:' + u;
+          document.body.appendChild(f);
+          if (u < 1 && f.animate) f.animate([{ opacity: u }, { opacity: 1 }], { duration: (1 - u) * fade.ms, fill: 'forwards' });
+          setTimeout(function () {
+            if (f.parentNode) f.parentNode.removeChild(f);
+          }, 10000);
+        }
+        // The last page's cloud, carried over (src/trans1/cloud-carry.ts): over the old picture, and
+        // moved on by the browser itself, so it goes on moving while this page is being built.
+        var cloud = null;
+        try {
+          cloud = JSON.parse(sessionStorage.getItem('held-cloud') || 'null');
+          sessionStorage.removeItem('held-cloud');
+        } catch (e) {
+          cloud = null;
+        }
+        if (!cloud || typeof cloud.url !== 'string' || !(Date.now() < cloud.until)) return;
+        if (cloud.vw !== window.innerWidth || cloud.vh !== window.innerHeight) return;
+        var c = document.createElement('img');
+        c.id = 'held-cloud';
+        c.alt = '';
+        c.decoding = 'sync';
+        c.dataset.vx = String(cloud.vx);
+        c.dataset.vy = String(cloud.vy);
+        c.style.cssText =
+          'position:fixed;margin:0;padding:0;border:0;pointer-events:none;z-index:2147483647;will-change:transform;' +
+          'left:' + cloud.left + 'px;top:' + cloud.top + 'px;width:' + cloud.width + 'px;height:' + cloud.height + 'px';
+        c.src = cloud.url;
+        document.body.appendChild(c);
+        // (it has been moving since the last page lifted it: on from there)
+        var since = Math.max(0, (Date.now() - cloud.at) / 1000);
+        var go = 30;
+        if (c.animate) c.animate([{ transform: 'translate(' + cloud.vx * since + 'px,' + cloud.vy * since + 'px)' }, { transform: 'translate(' + cloud.vx * (since + go) + 'px,' + cloud.vy * (since + go) + 'px)' }], { duration: go * 1000, fill: 'forwards' });
+        setTimeout(function () {
+          if (c.parentNode) c.parentNode.removeChild(c);
+        }, 20000);
+      })();
+    </script>
+    <script>
+      // The title's "loading..." line, on a title page with nothing held over it.
+      (function () {
+        // (SCALE: how big, AT: where its middle is, as a share of the page's height; the words' size and
+        // the bar's in px for a page 900 px high at SCALE 1. The same as title.loadingScale, loadingAt,
+        // loadingSize, loadingBar, loadingBarHigh in the tune)
+        var SCALE = 1.5, AT = 0.5, SIZE = 22, BAR = 150, BAR_HIGH = 6;
+        if (document.getElementById('held-frame')) return;
+        var q = new URLSearchParams(location.search);
+        if (q.has('level') || q.has('test') || q.has('step')) return;
+        var tools = q.getAll('dev').join(',').toLowerCase().split(',').filter(function (s) {
+          return s.trim() !== '';
+        });
+        if (tools.length && tools.map(function (s) { return s.trim(); }).indexOf('title') < 0) return;
+        var looks = ',' + q.getAll('variant').join(',').toLowerCase().replace(/\s+/g, '') + ',';
+        if (looks.indexOf(',loadtext=late,') >= 0) return;
+        var lang = q.get('lang');
+        if (lang !== 'zh' && lang !== 'en') {
+          try {
+            lang = localStorage.getItem('paper-pasture.lang');
+          } catch (e) {
+            lang = null;
+          }
+        }
+        var zh = lang === 'zh';
+        var text = zh ? '加载中…' : 'loading…';
+        var k = (SCALE * window.innerHeight) / 900;
+        var size = SIZE * k;
+        var high = Math.max(3, BAR_HIGH * k);
+        // (the line 1.2 of the size high, 0.2 of it over the bar, then the bar: that, its middle at AT)
+        var top = Math.round(AT * window.innerHeight - (1.4 * size + high) / 2);
+        var el = document.createElement('div');
+        el.id = 'title-loading';
+        el.className = 'title-loading';
+        el.style.fontSize = size.toFixed(1) + 'px';
+        el.style.top = top + 'px';
+        var line = document.createElement('span');
+        line.textContent = text;
+        line.style.position = 'relative';
+        // (moved down for its ink to be in the middle of its line, as the game places its words;
+        // measured again once the letters are in)
+        line.style.top = (zh ? '0.1740' : '0.1215') + 'em';
+        el.appendChild(line);
+        // (under it a bar that goes on creeping by itself, run by the browser's compositor so a busy
+        // page cannot stop it: toward a third of the way in the time the game's code takes to come,
+        // never reaching it; the game takes it on from where it has got to, with what has come in)
+        var bar = document.createElement('div');
+        bar.className = 'bar';
+        bar.style.width = (BAR * k).toFixed(1) + 'px';
+        bar.style.height = high.toFixed(1) + 'px';
+        // (two fills one over the other: the game moves one on while the other goes on, so the bar,
+        // as far as the further of them, is never seen to stop or to go back)
+        var fill = document.createElement('i');
+        bar.appendChild(fill);
+        bar.appendChild(document.createElement('i'));
+        el.appendChild(bar);
+        document.body.appendChild(el);
+        fill.dataset.t0 = String(performance.now());
+        if (fill.animate) {
+          var steps = [0, 0.25, 0.5, 1, 2, 4, 8, 16, 32, 64, 128];
+          fill.animate(
+            steps.map(function (t) {
+              return { offset: t / 128, transform: 'scaleX(' + ((0.35 * t) / (t + 1)).toFixed(4) + ')' };
+            }),
+            { duration: 128 * 3000, fill: 'forwards' }
+          );
+        }
+        var place = function () {
+          var c = document.createElement('canvas').getContext('2d');
+          if (!c) return;
+          c.font = '100px ' + getComputedStyle(el).fontFamily;
+          var m = c.measureText(text);
+          var up = m.actualBoundingBoxAscent, down = m.actualBoundingBoxDescent;
+          var over = m.fontBoundingBoxAscent, below = m.fontBoundingBoxDescent;
+          if (![up, down, over, below].every(isFinite)) return;
+          var under = zh ? down : 0;
+          line.style.top = (((up - under) / 2 - (over - below) / 2) / 100).toFixed(4) + 'em';
+        };
+        if (document.fonts && document.fonts.load) document.fonts.load('100px "Sheepift Wait", "Sheepift Wait CJK"', text).then(place, function () {});
+      })();
+    </script>
+    <canvas id="game"></canvas>
+    <script type="module" src="/src/boot.ts"></script>
+  </body>
+</html>
