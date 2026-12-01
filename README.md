@@ -92,6 +92,7 @@ from MIT projects is listed with the full licence text in `THIRD-PARTY-NOTICES.m
 ## Credits
 
 - BlizzardsFan
+- dariafung
 
 ## License
 
